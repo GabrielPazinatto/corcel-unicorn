@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "corcel-unicorn"
+version = "1.0.0"
+description = "UNICORN: Two-stage pipeline for error detection and lexical normalization of L2 Portuguese learner writing (CORCEL)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scikit-learn>=1.4.0",
+    "scipy>=1.11.0",
+    "lightgbm>=4.3.0",
+    "rapidfuzz>=3.6.0",
+    "torch>=2.2.0",
+    "transformers>=4.40.0",
+    "accelerate>=0.28.0",
+    "wordfreq>=3.1.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+retrieval = [
+    "jamspell>=0.0.12",
+]
+detection-db = [
+    "psycopg2-binary>=2.9.9",
+    "sqlalchemy>=2.0.0",
+    "hunspell>=0.5.5",
+]
+viz = [
+    "matplotlib>=3.8.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "benchmarks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,43 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments & secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Corpus data, caches, and binary models (never redistribute raw examinee data)
+data/corcel_*.csv
+data/cache/
+data/models/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.parquet
+*.sqlite
+*.db
+local/
+results/
+logs/
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
